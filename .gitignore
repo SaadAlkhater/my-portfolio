@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Original camera/screen-recording sources. The web-ready versions live in
+# assets/ — assets/img/saad-portrait.jpg, assets/img/hackathon-sign.jpg and
+# assets/video/hackathon-win.mp4 — so these do not need to be in the repo.
+*.HEIC
+*.mov

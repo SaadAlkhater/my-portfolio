@@ -1,104 +1,501 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio | Saad Alkhater</title>
 
-  <!-- ✅ Security Meta Tags for GitHub Pages -->
-  <meta http-equiv="Content-Security-Policy-Report-Only" 
-        content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cdnjs.cloudflare.com; connect-src 'self'; frame-ancestors 'self';">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
-  <meta name="referrer" content="no-referrer-when-downgrade">
+  <title data-i18n="meta.title">Saad Alkhater · Product Engineer &amp; Full-Stack Developer</title>
+  <meta name="description" data-i18n-attr="content:meta.desc" content="Saad Alkhater · product engineer in Riyadh building full-stack systems, internal business tooling, automation and data analysis. Top 15 finalist at the Absher Tuwaiq Hackathon." />
+  <meta name="author" content="Saad Alkhater" />
+  <meta name="theme-color" content="#05070a" />
 
-  <!-- Fonts & CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saadalkhater.github.io/my-portfolio/" />
+  <meta property="og:title" content="Saad Alkhater · Product Engineer &amp; Full-Stack Developer" />
+  <meta property="og:description" content="Full-stack systems, automation and data analysis. Top 15 finalist at the Absher Tuwaiq Hackathon." />
+  <meta property="og:image" content="https://saadalkhater.github.io/my-portfolio/assets/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://saadalkhater.github.io/my-portfolio/" />
+
+  <!-- Content Security Policy, narrowed to what the page uses. Report-Only is
+       ignored when delivered via <meta>, so this is the enforcing form.
+       frame-ancestors and X-Frame-Options are omitted: both are ignored in <meta>
+       and GitHub Pages cannot send real headers. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Browser-tab icon: the Doto "YS" mark on a transparent background,
+       rendered to PNG because an SVG favicon cannot load the Doto web font.
+       assets/favicon.svg is used by the GeoAI demo header; the About and
+       project-card marks use assets/img/logos/ys-wordmark.png. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-ys-32.png?v=2026.11.25">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-ys-16.png?v=2026.11.25">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-ys.png?v=2026.11.25">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Doto:wght@900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Doto:wght@900&display=swap" rel="stylesheet">
+
+  <!-- ?v= is the asset version. Bump it (here, every occurrence) whenever a
+       local script or stylesheet changes, or browsers keep running cached old
+       copies: e.g. an old script.js with a new index.html leaves the rendered
+       sections in English after switching to Arabic. -->
+  <script src="assets/lang-init.js?v=2026.11.25"></script>
+
+  <link rel="stylesheet" href="style.css?v=2026.11.25" />
 </head>
 <body>
 
-  <!-- Custom Cursor -->
-  <div class="cursor"></div>
-  <div class="cursor-text">Visit</div>
+<!-- ── Icon sprite (inlined, so the site ships no icon-font dependency) ───── -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.52.85l12.5-7.5a1 1 0 0 0 0-1.7L8.52 3.65A1 1 0 0 0 7 4.5Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01M8 20v1M16 20v1M1 13v2M23 13v2"/><circle cx="12" cy="3" r="1.4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12Z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5.5L12 2 4 5.5V12c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3M9 21h6M12 14v7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  </defs>
+</svg>
 
-  <!-- Header -->
-  <header>
-    <div class="logo">YS</div>
-    <nav>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- ── Header ─────────────────────────────────────────────────────────────── -->
+<header class="site-header" id="header">
+  <div class="container nav-inner">
+    <a href="#home" class="logo" aria-label="Saad Alkhater, home" data-i18n-attr="aria-label:logo.label">YS</a>
+
+    <nav aria-label="Primary" data-i18n-attr="aria-label:nav.label">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#hackathon" data-i18n="nav.hackathon">Hackathon</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#ai-demo" data-i18n="nav.demo">AI Demo</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </nav>
-  </header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero full-screen fade-in">
-    <p class="availability"><span class="dot"></span> Hello World</p>
-    <h1 class="title">SAAD ALKHATER</h1>
-    <p class="subtitle">
-      I’m an information systems engineer crafting efficient code, secure systems, and intelligent data driven solutions.
-    </p>
-    <div class="social-icons">
-      <a href="https://github.com/SaadAlkhater" target="_blank" class="hover-icon"><i class="fa-brands fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/saad-al-khater-43b344229" target="_blank" class="hover-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+    <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-attr="aria-label:lang.group"><button type="button" class="lang-btn" data-lang="ar" lang="ar" aria-pressed="true">العربية</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">English</button></div>
+
+    <div class="nav-cta nav-actions">
+      <a href="assets/docs/Saad-Alkhater-CV.pdf" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">
+        <span data-i18n="nav.cv">View CV</span> <svg aria-hidden="true"><use href="#i-external"/></svg>
+      </a>
+      <a href="#contact" class="btn btn--sm nav-cta">
+        <span data-i18n="nav.cta">Get in touch</span> <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMobile" aria-label="Open menu">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="nav-mobile" id="navMobile" hidden>
+  <a href="#home" data-i18n="nav.home">Home</a>
+  <a href="#about" data-i18n="nav.about">About</a>
+  <a href="#hackathon" data-i18n="nav.hackathon">Hackathon</a>
+  <a href="#projects" data-i18n="nav.projects">Projects</a>
+  <a href="#ai-demo" data-i18n="nav.demo">AI Demo</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+  <a href="assets/docs/Saad-Alkhater-CV.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">View CV</a>
+  <div class="lang-switch" role="group" aria-label="اللغة" data-i18n-attr="aria-label:lang.group"><button type="button" class="lang-btn" data-lang="ar" lang="ar" aria-pressed="true">العربية</button><span class="lang-sep" aria-hidden="true">|</span><button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">English</button></div>
+</div>
+
+<main id="main">
+
+  <!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+  <section id="home" class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="availability reveal"><span class="dot"></span> <span lang="en">Hello World</span></p>
+
+        <!-- No .reveal here: the name must stay visible even if script.js never
+             runs; its entrance is the letter animation (script.js · heroName). -->
+        <h1 class="hero-name" id="heroName">SAAD ALKHATER</h1>
+
+        <p class="hero-headline reveal" style="--d:120ms" data-i18n-html="hero.headline">
+          From the <em>world's largest hackathon</em> stage to the core of business operations.
+        </p>
+
+        <p class="hero-role reveal" style="--d:160ms" aria-hidden="true">
+          <span class="prompt">&gt;</span>
+          <span class="typed" id="typed"></span><span class="caret"></span>
+        </p>
+
+        <p class="hero-desc reveal" style="--d:200ms" data-i18n="hero.desc">
+          From Information Systems classrooms to the Absher Tuwaiq finals, to the Top 15 teams.
+        </p>
+
+        <div class="hero-actions reveal" style="--d:260ms">
+          <a href="#projects" class="btn btn--primary">
+            <span data-i18n="hero.work">View My Work</span> <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a href="#ai-demo" class="btn btn--ghost">
+            <span data-i18n="hero.demo">Try the AI Demo</span> <svg aria-hidden="true"><use href="#i-bot"/></svg>
+          </a>
+        </div>
+
+        <div class="social-icons reveal" style="--d:320ms">
+          <a href="https://github.com/SaadAlkhater" target="_blank" rel="noopener noreferrer" class="hover-target" aria-label="GitHub profile" data-i18n-attr="aria-label:social.github">
+            <svg aria-hidden="true"><use href="#i-github"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/saad-al-khater-43b344229" target="_blank" rel="noopener noreferrer" class="hover-target" aria-label="LinkedIn profile" data-i18n-attr="aria-label:social.linkedin">
+            <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+          </a>
+          <a href="mailto:SaadAlkhater0@gmail.com" class="hover-target" aria-label="Email Saad" data-i18n-attr="aria-label:social.email">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:380ms">
+        <!-- The GeoAI login-screen Earth. Transparent canvas: no background,
+             no starfield. Decorative, so hidden from assistive tech. -->
+        <div class="hero-earth" id="earth" aria-hidden="true"></div>
+
+        <p class="hero-brands-label" data-i18n="hero.supported">Supported by</p>
+        <div class="hero-brands">
+          <a class="brand-garage" href="https://thegarage.sa/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/logos/garage.png" alt="The Garage" data-i18n-attr="alt:brand.garage" width="214" height="96" loading="lazy" decoding="async">
+          </a>
+          <a class="brand-geoai" href="https://geoai.sa/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/img/logos/geoai.png" alt="GeoAI" data-i18n-attr="alt:brand.geoai" width="84" height="96" loading="lazy" decoding="async">
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue hover-target" aria-label="Scroll to about section" data-i18n-attr="aria-label:hero.scrollLabel">
+      <i data-i18n="hero.scroll" class="scroll-cue-text">Scroll</i> <span aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ── About ────────────────────────────────────────────────────────────── -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+        <figure class="about-portrait reveal">
+          <img src="assets/img/saad-portrait.jpg" width="800" height="1066" loading="lazy" decoding="async"
+               alt="Saad Alkhater, photographed at an exhibition display." data-i18n-attr="alt:about.portraitAlt" />
+        </figure>
+
+        <div class="about-content reveal" style="--d:120ms">
+          <span class="eyebrow" data-i18n="about.eyebrow">About</span>
+          <h2 class="about-lede" data-i18n-html="about.lede">
+            I build intelligent tech solutions that accelerate <em>Saudi Vision 2030</em>.
+          </h2>
+
+          <div class="about-body">
+            <p data-i18n="about.p1">
+              I hold a bachelor's degree in Computer Information Systems from Prince Sattam
+              bin Abdulaziz University (2019–2024). Most recently I was a Product Engineer
+              at The Garage, developing and improving technology products for startups as a
+              full-stack engineer, building internal business systems and CRM solutions, and
+              turning ideas and business needs into practical technical solutions. I hold
+              The Garage Adapted Card.
+            </p>
+            <p data-i18n="about.p2">
+              Through 2025 I worked as a technical solutions freelancer with YS Advance
+              International Group, building customised websites to client and business
+              requirements and developing automation that removed manual work from daily
+              operations. Before that I trained as a Healthcare Data Analyst at Armed Forces
+              Medical Services, analysing datasets across 24 military hospitals, creating
+              patient-centred data models and Power BI dashboards, and automating KPI
+              tracking with Python and SQL, and as Application Support at Shore
+              International, handling L1/L2 issues for business applications and helping
+              improve ticket response times.
+            </p>
+            <p data-i18n="about.p3">
+              Earlier roles kept me close to the systems themselves: a year at Al Mahbra
+              Library maintaining ERP, CRM and internal systems including live server and
+              network updates, and three years at Araqat Al-Ru'ya Trading Company on system
+              updates, troubleshooting and device maintenance. Alongside the degree I have
+              completed CompTIA A+ and Cloud+ through Udemy, and UI/UX Design at Prince
+              Sattam bin Abdulaziz University.
+            </p>
+          </div>
+
+          <!-- Product and tool names are proper nouns and stay in Latin script in
+               both languages; only the generic skills are translated. -->
+          <div class="aside-block about-skills">
+          <h4 data-i18n="about.skills">Skills &amp; tools</h4>
+          <div class="tag-row">
+            <span class="tag" lang="en">Python</span>
+            <span class="tag" lang="en">Git</span>
+            <span class="tag" lang="en">GitHub</span>
+            <span class="tag" lang="en">Docker</span>
+            <span class="tag" lang="en">PostgreSQL</span>
+            <span class="tag" data-i18n="tag.api">API Integration</span>
+            <span class="tag" data-i18n="tag.fullstack">Full-Stack Development</span>
+            <span class="tag" data-i18n="tag.automation">Automation</span>
+            <span class="tag" lang="en">AWS EC2</span>
+            <span class="tag" lang="en">SQL</span>
+            <span class="tag" lang="en">JavaScript</span>
+            <span class="tag" lang="en">pandas</span>
+            <span class="tag" lang="en">statsmodels</span>
+            <span class="tag" lang="en">Selenium</span>
+            <span class="tag" lang="en">Flask</span>
+            <span class="tag" lang="en">Power BI</span>
+          </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box">
+              <p class="stat-number" data-target="3" data-suffix="+">0</p>
+              <p data-i18n="stat.years">Years of experience</p>
+            </div>
+            <div class="stat-box">
+              <p class="stat-number" data-target="4" data-suffix="+">0</p>
+              <p data-i18n="stat.projects">Projects completed</p>
+            </div>
+            <div class="stat-box">
+              <p class="stat-number" data-target="15" data-suffix="">0</p>
+              <p data-i18n="stat.top">Top 15 of 2,000+ projects</p>
+            </div>
+          </div>
+
+          <div class="aside-block" style="margin-top:34px">
+            <h4 data-i18n="about.affiliations">Affiliations</h4>
+            <div class="logo-strip">
+              <img src="assets/img/logos/ys-wordmark.png" alt="Saad Alkhater personal mark" data-i18n-attr="alt:logo.personal" width="189" height="120" loading="lazy" decoding="async">
+              <a href="https://www.psau.edu.sa/" target="_blank" rel="noopener noreferrer" title="Prince Sattam bin Abdulaziz University" data-i18n-attr="title:org.psau">
+                <img src="assets/img/logos/psau.svg" alt="Prince Sattam bin Abdulaziz University logo" data-i18n-attr="alt:logo.psau" width="862" height="374" loading="lazy" decoding="async">
+              </a>
+              <a href="https://geoai.sa/" target="_blank" rel="noopener noreferrer" title="GeoAI">
+                <img src="assets/img/logos/geoai.png" alt="GeoAI logo" data-i18n-attr="alt:logo.geoai" width="84" height="96" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="about full-screen fade-in">
-    <img src="pics/Saudi2030Vision.JPG" alt="Saudi Vision 2030" class="about-img">
-    <div class="about-content">
-      <span class="section-label">About</span>
-      <h2 class="about-title">I build intelligent tech solutions that accelerate Saudi Vision 2030</h2>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">SQL</span>
-        <span class="tag">Business Intelligence</span>
+  <!-- ── Hackathon (rendered from data.js) ────────────────────────────────── -->
+  <section id="hackathon" class="section hackathon">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="hack.eyebrow">Achievement</span>
+        <h2 class="section-title" data-i18n="hack.title">The Absher Tuwaiq Hackathon</h2>
+        <p class="section-sub" data-i18n="hack.sub">
+          A stage, a countdown, and a team code called out at the hackathon Guinness
+          World Records recognised as the largest digital solutions hackathon ever
+          held. Here is what we built to finish among its fifteen finalist teams.
+        </p>
       </div>
-      <div class="stats">
-        <div class="stat-box">
-          <p class="stat-number" data-target="2">0</p>
-          <p>Years of experience</p>
+
+      <div id="hackathonPanel" class="reveal" style="--d:100ms"></div>
+    </div>
+  </section>
+
+  <!-- ── Projects (rendered from data.js) ─────────────────────────────────── -->
+  <section id="projects" class="section">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container" style="position:relative">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="proj.eyebrow">Selected work</span>
+        <h2 class="section-title" data-i18n="proj.title">Projects</h2>
+        <p class="section-sub" data-i18n="proj.sub">
+          Browse professional and academic projects, and open any card for more details.
+        </p>
+      </div>
+
+      <div class="filters reveal" id="filters" role="group" aria-label="Filter projects by category" data-i18n-attr="aria-label:proj.filterLabel"></div>
+
+      <div class="project-grid" id="projectGrid"></div>
+      <p class="section-sub" id="filterEmpty" hidden style="margin-top:24px" data-i18n="proj.empty">No projects in that category.</p>
+    </div>
+  </section>
+
+  <!-- ── University AI Chatbot demo ───────────────────────────────────────── -->
+  <section id="ai-demo" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="demo.eyebrow">Live demo</span>
+        <h2 class="section-title" data-i18n="demo.title">University AI Chatbot</h2>
+        <p class="section-sub" data-i18n="demo.sub">
+          The concept behind the University AI Chatbot, running here on a local dataset so
+          you can try it without a backend. Ask it something a student would ask.
+        </p>
+      </div>
+
+      <div class="demo-layout">
+        <div class="demo-notes reveal">
+          <div class="demo-note">
+            <h4 data-i18n="demo.isH">What this is</h4>
+            <p data-i18n="demo.isP">
+              A working demonstration of the chat experience: suggested questions, typing
+              state, message history and a reset. The interaction is the point: the
+              answers come from a small offline knowledge base bundled with this page.
+            </p>
+          </div>
+          <div class="demo-note">
+            <h4 data-i18n="demo.notH">What it is not</h4>
+            <p data-i18n="demo.notP">
+              It is not connected to the real project. There is no API call, no key, no
+              database and no configuration from the original repository anywhere in this
+              site. Everything you type stays in your browser.
+            </p>
+          </div>
+          <div class="demo-note">
+            <h4 data-i18n="demo.tryH">Try asking</h4>
+            <p data-i18n="demo.tryP">
+              About registration and add/drop, admission requirements, class schedules,
+              academic advising, office hours, fees, transcripts, graduation, the library,
+              or campus Wi-Fi.
+            </p>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="https://github.com/SaadAlkhater/University-AIchatbot" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="demo.repo">View the real repository</span> <svg aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
         </div>
-        <div class="stat-box">
-          <p class="stat-number" data-target="4">0</p>
-          <p>Projects completed</p>
+
+        <div class="chat reveal" style="--d:120ms">
+          <div class="chat-head">
+            <div class="chat-avatar" aria-hidden="true"><svg><use href="#i-bot"/></svg></div>
+            <div class="chat-id">
+              <strong data-i18n="chat.name">University Assistant</strong>
+              <span data-i18n="chat.online">Online</span>
+            </div>
+            <span class="chat-mode" title="Answers come from a local dataset bundled with this page" data-i18n="chat.mode" data-i18n-attr="title:chat.modeTitle">Demo mode</span>
+            <button class="icon-btn" id="chatReset" type="button" aria-label="Reset conversation" title="Reset conversation" data-i18n-attr="aria-label:chat.reset; title:chat.reset">
+              <svg aria-hidden="true"><use href="#i-reset"/></svg>
+            </button>
+          </div>
+
+          <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Conversation" data-i18n-attr="aria-label:chat.log" aria-atomic="false"></div>
+
+          <div class="chat-chips" id="chatChips"></div>
+
+          <form class="chat-form" id="chatForm" autocomplete="off">
+            <label class="sr-only" for="chatInput" data-i18n="chat.inputLabel">Ask the university assistant a question</label>
+            <input id="chatInput" type="text" dir="auto" placeholder="Ask about registration, advising, fees…" data-i18n-attr="placeholder:chat.placeholder" maxlength="200" />
+            <button class="send-btn" type="submit" id="chatSend" disabled aria-label="Send message" data-i18n-attr="aria-label:chat.send">
+              <svg aria-hidden="true"><use href="#i-send"/></svg>
+            </button>
+          </form>
+
+          <p class="chat-foot" data-i18n="chat.foot">Demo mode · answers come from a local dataset. Nothing leaves your browser.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact full-screen fade-in">
-    <span class="section-label">Contact</span>
-    <h2 class="contact-title">GET IN TOUCH</h2>
+  <!-- ── Contact ──────────────────────────────────────────────────────────── -->
+  <section id="contact" class="section">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container" style="position:relative">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="contact.eyebrow">Contact</span>
+        <h2 class="section-title display contact-title" data-i18n="contact.title">GET IN TOUCH</h2>
+        <p class="section-sub contact-lede" data-i18n="contact.lede">Whether it's a job opportunity or a project idea, I'd love to talk.</p>
+      </div>
 
-    <div class="contact-grid left-align">
-      <div class="contact-item">
-        <p>Have a job opportunity or looking for talent? I’d love to connect.</p>
-      </div>
-      <div class="contact-item">
-        <h4>EMAIL & LOCATION</h4>
-        <p>SaadAlkhater0@gmail.com</p>
-        <p>Based in Riyadh, Saudi Arabia</p>
-      </div>
-      <div class="contact-item">
-        <h4>SOCIAL</h4>
-        <div class="social-icons">
-          <a href="https://github.com/SaadAlkhater" target="_blank" class="hover-icon"><i class="fa-brands fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/saad-al-khater-43b344229" target="_blank" class="hover-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+      <!-- The email address leads this section: copy-to-clipboard is the
+           primary action, with a mailto link beside it. -->
+      <div class="contact-panel reveal" style="--d:80ms">
+        <div class="contact-main">
+          <span class="contact-label" data-i18n="contact.email">Email</span>
+          <button type="button" class="email-copy" id="emailCopy" data-email="SaadAlkhater0@gmail.com">
+            <span class="email-address" lang="en" dir="ltr">SaadAlkhater0@gmail.com</span>
+            <span class="email-copy-action">
+              <svg class="i-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+              <svg class="i-check" aria-hidden="true"><use href="#i-check"/></svg>
+              <span data-i18n="contact.copy">Copy email</span>
+            </span>
+          </button>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+          <a class="btn btn--primary" href="mailto:SaadAlkhater0@gmail.com">
+            <span data-i18n="contact.write">Write an email</span> <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
         </div>
+
+        <dl class="contact-meta">
+          <div>
+            <dt data-i18n="contact.location">Location</dt>
+            <dd data-i18n="contact.city">Riyadh, Saudi Arabia</dd>
+          </div>
+          <div>
+            <dt data-i18n="contact.social">Social</dt>
+            <dd class="social-icons">
+              <a href="https://github.com/SaadAlkhater" target="_blank" rel="noopener noreferrer" class="hover-target" aria-label="GitHub profile" data-i18n-attr="aria-label:social.github">
+                <svg aria-hidden="true"><use href="#i-github"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/saad-al-khater-43b344229" target="_blank" rel="noopener noreferrer" class="hover-target" aria-label="LinkedIn profile" data-i18n-attr="aria-label:social.linkedin">
+                <svg aria-hidden="true"><use href="#i-linkedin"/></svg>
+              </a>
+              <a href="mailto:SaadAlkhater0@gmail.com" class="hover-target" aria-label="Email Saad" data-i18n-attr="aria-label:social.email">
+                <svg aria-hidden="true"><use href="#i-mail"/></svg>
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- JS -->
-  <script src="script.js"></script>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year">2025</span> <span data-i18n="footer.name">Saad Alkhater</span></p>
+    <a href="#home" class="to-top"><span data-i18n="footer.top">Back to top</span> <svg aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    <p data-i18n="contact.city">Riyadh, Saudi Arabia</p>
+  </div>
+</footer>
+
+<!-- ── GeoAI internal-system UI demo (frontend only, mock data) ──────────── -->
+<div class="modal demo-modal" id="geoaiDemo" role="dialog" aria-modal="true"
+     aria-labelledby="geoaiDemoTitle" hidden>
+  <div class="modal-panel demo-panel">
+    <!-- The dashboard carries its own header, so the dialog only needs an
+         accessible name and a close control. -->
+    <h2 class="sr-only" id="geoaiDemoTitle" data-i18n="gdm.title">GeoAI interface demo, a frontend-only showcase with synthetic data</h2>
+    <button class="modal-close" type="button" id="geoaiDemoClose" aria-label="Close demo" data-i18n-attr="aria-label:gdm.close">
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="demo-stage" id="geoaiDemoStage"></div>
+  </div>
+</div>
+
+<!-- ── Project detail dialog ──────────────────────────────────────────────── -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-panel" id="modalPanel"></div>
+</div>
+
+<script src="i18n.js?v=2026.11.25"></script>
+<script src="data.js?v=2026.11.25"></script>
+<script src="script.js?v=2026.11.25"></script>
+<script type="module" src="assets/earth.js?v=2026.11.25"></script>
 </body>
 </html>
